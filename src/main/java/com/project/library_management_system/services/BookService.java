@@ -4,6 +4,7 @@ import com.project.library_management_system.dto.BookRequestDTO;
 import com.project.library_management_system.dto.BookResponseDTO;
 import com.project.library_management_system.entities.AuthorEntity;
 import com.project.library_management_system.entities.BookEntity;
+import com.project.library_management_system.exceptions.ResourceNotFoundException;
 import com.project.library_management_system.repositories.AuthorRepository;
 import com.project.library_management_system.repositories.BookRepository;
 import jakarta.transaction.Transactional;
@@ -22,7 +23,7 @@ public class BookService {
 
 
     public BookEntity getBookById(Long id) {
-        return bookRepository.findById(id).orElseThrow(() -> new RuntimeException("Book not found"));
+        return bookRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Book not found with id: " + id));
     }
 
     public void deleteBook(Long id) {
@@ -32,7 +33,7 @@ public class BookService {
     @Transactional
     public BookResponseDTO createBook(BookRequestDTO requestDTO) {
         AuthorEntity author = authorRepository.findById(requestDTO.getAuthorId())
-                .orElseThrow(() -> new RuntimeException("Author not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Author not found"));
 
         BookEntity book = new BookEntity();
         book.setTitle(requestDTO.getTitle());

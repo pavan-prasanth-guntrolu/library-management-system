@@ -4,11 +4,14 @@ import com.project.library_management_system.dto.BookRequestDTO;
 import com.project.library_management_system.dto.BookResponseDTO;
 import com.project.library_management_system.entities.AuthorEntity;
 import com.project.library_management_system.entities.BookEntity;
+import com.project.library_management_system.exceptions.ResourceNotFoundException;
 import com.project.library_management_system.repositories.AuthorRepository;
 import com.project.library_management_system.repositories.BookRepository;
 import com.project.library_management_system.services.AuthorService;
 import com.project.library_management_system.services.BookService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -58,5 +61,11 @@ public class LibraryController {
     @DeleteMapping("/books/{id}")
     public void deleteBook(@PathVariable Long id) {
         bookService.deleteBook(id);
+    }
+
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<String> handleNotFound(ResourceNotFoundException exception){
+        return new ResponseEntity<>(exception.getMessage(), HttpStatus.NOT_FOUND);
     }
 }

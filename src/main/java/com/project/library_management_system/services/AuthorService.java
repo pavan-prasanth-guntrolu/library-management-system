@@ -1,6 +1,7 @@
 package com.project.library_management_system.services;
 
 import com.project.library_management_system.entities.AuthorEntity;
+import com.project.library_management_system.exceptions.ResourceNotFoundException;
 import com.project.library_management_system.repositories.AuthorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,6 @@ public class AuthorService {
     }
 
     public AuthorEntity getAuthorById(Long id) {
-        return authorRepository.findById(id).orElseThrow(() -> new RuntimeException("Author not found"));
+        return authorRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Author not found"+id));
     }
 }
