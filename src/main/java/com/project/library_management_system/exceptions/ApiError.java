@@ -7,13 +7,12 @@ import org.springframework.http.HttpStatus;
 import java.time.LocalDateTime;
 
 @Data
-@Builder
-public class ErrorResponse {
+public class ApiError {
     private LocalDateTime timestamp;
     private HttpStatus status;
     private String message;
 
-    public ErrorResponse(HttpStatus status,String message){
+    public ApiError(HttpStatus status, String message){
         this.timestamp=LocalDateTime.now();
         this.status=status;
         this.message=message;
