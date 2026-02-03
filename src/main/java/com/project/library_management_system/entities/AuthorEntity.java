@@ -2,10 +2,7 @@ package com.project.library_management_system.entities;
 
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.apache.catalina.LifecycleState;
 
 import java.security.PrivateKey;
@@ -16,7 +13,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class AuthorEntity {
 
     @Id

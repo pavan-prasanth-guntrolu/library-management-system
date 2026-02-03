@@ -47,7 +47,8 @@ public class BookService {
     }
 
     public List<BookResponseDTO> getAllBooks() {
-        List<BookEntity> books = bookRepository.findAll();
+//        List<BookEntity> books = bookRepository.findAll();
+        List<BookEntity> books = bookRepository.findAllWithAuthors();
         return books.stream()
                 .map(this::mapToResponseDTO)
                 .collect(Collectors.toList());
